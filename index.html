@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Four Spheres of the Earth - Kids Learning Adventure</title>
+    <!-- Meta tags for SEO & child education presentation -->
+    <meta name="description" content="Explore the Lithosphere, Hydrosphere, Atmosphere, and Biosphere with fun animations, interactive simulations, and a quiz! Designed for 4th and 5th-grade students.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Floating Navigation Bar -->
+    <nav class="navbar" id="main-nav">
+        <a href="#home" class="navbar-brand" id="nav-logo">
+            <svg width="35" height="35" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#e0f7fa" />
+                <path d="M50 5 C75 5, 95 25, 95 50 C95 75, 75 95, 50 95 C25 95, 5 75, 5 50 C5 25, 25 5, 50 5 Z" fill="none" stroke="#6c5ce7" stroke-width="5" />
+                <path d="M25 40 Q40 30, 50 45 T75 40 T90 55" fill="none" stroke="#2ecc71" stroke-width="6" stroke-linecap="round" />
+                <path d="M15 65 Q35 55, 50 70 T85 60" fill="none" stroke="#0984e3" stroke-width="6" stroke-linecap="round" />
+            </svg>
+            <span>Earth Spheres</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="navbar-menu" id="navbar-links">
+            <li class="navbar-item"><a href="#home" class="nav-link home active" id="link-home">🏠 Home</a></li>
+            <li class="navbar-item"><a href="#lithosphere" class="nav-link litho" id="link-litho">🌋 Lithosphere</a></li>
+            <li class="navbar-item"><a href="#hydrosphere" class="nav-link hydro" id="link-hydro">💧 Hydrosphere</a></li>
+            <li class="navbar-item"><a href="#atmosphere" class="nav-link atmo" id="link-atmo">☁️ Atmosphere</a></li>
+            <li class="navbar-item"><a href="#biosphere" class="nav-link bio" id="link-bio">🦁 Biosphere</a></li>
+            <li class="navbar-item"><a href="#simulation" class="nav-link sim" id="link-sim">🌍 Earth Sim</a></li>
+            <li class="navbar-item"><a href="#quiz" class="nav-link quiz" id="link-quiz">🎮 Quiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. HOME SECTION -->
+    <section id="home">
+        <div class="space-stars"></div>
+        <div class="section-container">
+            <div class="home-content">
+                <h1>Explore The Four Spheres of the Earth!</h1>
+                <p>Did you know our planet Earth is divided into 4 amazing systems that work together to make life possible? Let's take a journey through land, water, air, and life!</p>
+                <a href="#lithosphere" class="btn btn-primary" id="start-learning-btn">Start Learning! 🚀</a>
+            </div>
+            <div class="home-visual">
+                <div class="globe-container">
+                    <div class="globe-atmosphere"></div>
+                    <div class="globe-clouds"></div>
+                    <div class="globe-map"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. LITHOSPHERE SECTION -->
+    <section id="lithosphere">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>The Lithosphere (Land)</h2>
+                <p>The lithosphere is the solid outer layer of the Earth. It includes all the rocks, mountains, soils, volcanoes, and the land we walk on!</p>
+            </div>
+
+            <!-- Introduction Panel with Mascot -->
+            <div class="intro-block">
+                <div class="intro-desc">
+                    <p>The word <strong>"Litho"</strong> comes from the Greek word for <strong>"stone"</strong>. It forms the Earth's hard crust and upper mantle. Without the Lithosphere, we wouldn't have ground to stand on, soil to grow food, or majestic mountains to climb!</p>
+                </div>
+                <div class="intro-mascot">
+                    <!-- Fun Earth/Rock mascot SVG -->
+                    <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="40" fill="#a0522d" />
+                        <path d="M15 50 Q25 40, 50 60 T85 50" fill="none" stroke="#8b4513" stroke-width="4" />
+                        <circle cx="35" cy="40" r="6" fill="#fff" />
+                        <circle cx="35" cy="40" r="3" fill="#000" />
+                        <circle cx="65" cy="40" r="6" fill="#fff" />
+                        <circle cx="65" cy="40" r="3" fill="#000" />
+                        <path d="M42 62 Q50 70, 58 62" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+                        <rect x="25" y="80" width="12" height="15" rx="5" fill="#5d4037" />
+                        <rect x="63" y="80" width="12" height="15" rx="5" fill="#5d4037" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Interactive Landforms Grid -->
+            <div class="interactive-grid">
+                <!-- Volcano Card -->
+                <div class="interactive-item" data-target="volcano" id="item-volcano">
+                    <div class="item-icon">
+                        <svg class="volcano-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,20 20,80 80,80" class="volcano-mountain" />
+                            <polygon points="50,25 40,80 60,80" class="volcano-lava" />
+                            <path d="M40 35 L60 35 L50 20 Z" fill="#b0bec5" />
+                        </svg>
+                    </div>
+                    <h3>Volcanoes</h3>
+                    <span>CLICK ME!</span>
+                </div>
+
+                <!-- Mountains Card -->
+                <div class="interactive-item" data-target="mountain" id="item-mountain">
+                    <div class="item-icon">
+                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="20,80 50,30 80,80" fill="#78909c" />
+                            <polygon points="35,80 65,15 95,80" fill="#90a4ae" />
+                            <polygon points="50,30 44,40 56,40" fill="#fff" />
+                            <polygon points="65,15 57,30 73,30" fill="#fff" />
+                        </svg>
+                    </div>
+                    <h3>Mountains</h3>
+                    <span>CLICK ME!</span>
+                </div>
+
+                <!-- Soil Card -->
+                <div class="interactive-item" data-target="soil" id="item-soil">
+                    <div class="item-icon">
+                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="55" width="80" height="30" fill="#5d4037" rx="5" />
+                            <rect x="10" y="45" width="80" height="10" fill="#8d6e63" />
+                            <path d="M25 45 Q20 30, 15 20 Q30 25, 25 45 Z" fill="#4caf50" />
+                            <path d="M75 45 Q70 30, 65 20 Q80 25, 75 45 Z" fill="#4caf50" />
+                            <path d="M45 65 Q55 68, 60 62" fill="none" stroke="#ff8a80" stroke-width="4" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3>Rich Soil</h3>
+                    <span>CLICK ME!</span>
+                </div>
+
+                <!-- Rocks Card -->
+                <div class="interactive-item" data-target="rocks" id="item-rocks">
+                    <div class="item-icon">
+                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 75 Q35 40, 50 75 Z" fill="#b0bec5" />
+                            <path d="M45 75 Q60 50, 75 75 Z" fill="#90a4ae" />
+                            <path d="M30 75 Q55 30, 80 75 Z" fill="#cfd8dc" opacity="0.8" />
+                            <polygon points="50,20 60,35 40,35" fill="#ab47bc" />
+                            <polygon points="50,20 40,35 45,15" fill="#ba68c8" />
+                        </svg>
+                    </div>
+                    <h3>Crystals & Rocks</h3>
+                    <span>CLICK ME!</span>
+                </div>
+            </div>
+
+            <!-- Detail Display Board -->
+            <div class="detail-board" id="litho-board">
+                <div class="detail-content active" id="litho-default">
+                    <h3 class="detail-title">Tap a card above!</h3>
+                    <p class="detail-text">Click on the cards above to see cool details about the Lithosphere!</p>
+                </div>
+                <div class="detail-content" id="litho-volcano">
+                    <h3 class="detail-title">Volcanoes 🌋</h3>
+                    <p class="detail-text">Volcanoes are openings in the Earth's crust. When tectonic plates shift, molten rock called <strong>magma</strong> from inside the Earth erupts out as hot <strong>lava</strong>!</p>
+                    <div class="detail-funfact">Fun Fact: Earth has more than 1,500 active volcanoes!</div>
+                </div>
+                <div class="detail-content" id="litho-mountain">
+                    <h3 class="detail-title">Mountains ⛰️</h3>
+                    <p class="detail-text">Mountains are formed when huge sections of the Earth's crust (tectonic plates) crash into each other, pushing the land upwards over millions of years.</p>
+                    <div class="detail-funfact">Fun Fact: Mount Everest grows about 4 millimeters higher every year!</div>
+                </div>
+                <div class="detail-content" id="litho-soil">
+                    <h3 class="detail-title">Rich Soil 🌱</h3>
+                    <p class="detail-text">Soil is the thin surface layer where plants grow. It is made of crushed rock, decaying plants/leaves, water, air, and millions of tiny bugs and worms!</p>
+                    <div class="detail-funfact">Fun Fact: A single tablespoon of healthy soil contains more microbes than there are people on Earth!</div>
+                </div>
+                <div class="detail-content" id="litho-rocks">
+                    <h3 class="detail-title">Crystals & Rocks 💎</h3>
+                    <p class="detail-text">Rocks are solid combinations of different minerals. The lithosphere is full of three main types of rocks: Igneous (from cooled lava), Sedimentary (from pressed sand), and Metamorphic (changed by heat/pressure).</p>
+                    <div class="detail-funfact">Fun Fact: Diamonds are actually made of pure carbon that was compressed deep inside the Earth!</div>
+                </div>
+            </div>
+
+            <!-- Ticker for Fun Facts -->
+            <div class="ticker-wrap">
+                <div class="ticker-title">Did You Know?</div>
+                <div class="ticker-content">
+                    <div class="ticker-text">🌎 The Earth's crust is as thin as the skin on an apple compared to the rest of the planet! • 🌋 The largest volcano in our solar system is Olympus Mons on Mars! • 🏔️ The Himalayas contain 9 of the 10 highest peaks on Earth!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HYDROSPHERE SECTION -->
+    <section id="hydrosphere">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>The Hydrosphere (Water)</h2>
+                <p>The hydrosphere includes all the water on Earth. Oceans, lakes, rivers, rain, snow, underground water, and massive glaciers are all part of this sphere!</p>
+            </div>
+
+            <div class="hydro-split">
+                <!-- Left Side: Interactive Cards -->
+                <div class="hydro-left">
+                    <p style="margin-bottom: 25px; font-size: 1.25rem;"><strong>"Hydro"</strong> means water in Greek. More than <strong>70% of Earth</strong> is covered in water, and almost all of it is in the salty oceans. Water is constantly moving and changing forms. Let's see where water hides!</p>
+                    
+                    <div class="water-cards-container">
+                        <div class="hydro-card" data-hydro="ocean" id="card-ocean">
+                            <div class="hydro-card-icon">
+                                <svg width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 50 Q20 40, 30 50 T50 50 T70 50 T90 50" fill="none" stroke="#0984e3" stroke-width="6" stroke-linecap="round" />
+                                    <path d="M10 65 Q20 55, 30 65 T50 65 T70 65 T90 65" fill="none" stroke="#74b9ff" stroke-width="4" stroke-linecap="round" />
+                                    <circle cx="25" cy="30" r="3" fill="#0984e3" />
+                                    <circle cx="65" cy="25" r="4" fill="#74b9ff" />
+                                </svg>
+                            </div>
+                            <h4>Oceans & Seas</h4>
+                            <p style="font-size:0.9rem; margin-top:5px; color:#666;">97% of Earth's water!</p>
+                        </div>
+
+                        <div class="hydro-card" data-hydro="glacier" id="card-glacier">
+                            <div class="hydro-card-icon">
+                                <svg width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="10,80 30,30 50,80" fill="#e0f7fa" stroke="#b2ebf2" stroke-width="2" />
+                                    <polygon points="40,80 65,15 90,80" fill="#b2ebf2" stroke="#80deea" stroke-width="2" />
+                                    <polygon points="65,15 57,30 73,30" fill="#fff" />
+                                    <path d="M5 80 L95 80" stroke="#00bcd4" stroke-width="4" />
+                                </svg>
+                            </div>
+                            <h4>Frozen Glaciers</h4>
+                            <p style="font-size:0.9rem; margin-top:5px; color:#666;">Locked up fresh water.</p>
+                        </div>
+
+                        <div class="hydro-card" data-hydro="rain" id="card-rain">
+                            <div class="hydro-card-icon">
+                                <svg width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M30 40 Q40 30, 50 40 T70 40" fill="none" stroke="#b0bec5" stroke-width="6" stroke-linecap="round" />
+                                    <path d="M35 55 L30 65" stroke="#0288d1" stroke-width="4" stroke-linecap="round" />
+                                    <path d="M50 55 L45 65" stroke="#0288d1" stroke-width="4" stroke-linecap="round" />
+                                    <path d="M65 55 L60 65" stroke="#0288d1" stroke-width="4" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h4>Rain & Rivers</h4>
+                            <p style="font-size:0.9rem; margin-top:5px; color:#666;">Water on the run.</p>
+                        </div>
+
+                        <div class="hydro-card" data-hydro="ground" id="card-ground">
+                            <div class="hydro-card-icon">
+                                <svg width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="10" y="20" width="80" height="20" fill="#8d6e63" rx="4" />
+                                    <rect x="10" y="45" width="80" height="35" fill="#5d4037" rx="4" />
+                                    <path d="M20 60 Q35 55, 50 60 T80 60" fill="none" stroke="#29b6f6" stroke-width="5" />
+                                </svg>
+                            </div>
+                            <h4>Groundwater</h4>
+                            <p style="font-size:0.9rem; margin-top:5px; color:#666;">Hidden deep under.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive Water Cycle SVG Diagram -->
+                <div class="water-cycle-box">
+                    <h3 style="color:var(--color-hydro); margin-bottom:10px;">The Water Cycle</h3>
+                    <p style="font-size:0.95rem; text-align:center; color:#666;">Click the labels in the diagram to trace water's journey!</p>
+                    
+                    <div class="water-cycle-svg-wrapper">
+                        <svg viewBox="0 0 400 300" width="100%" height="100%" id="water-cycle-svg">
+                            <!-- Background Sky & Sun -->
+                            <rect width="400" height="200" fill="#e0f7fa" />
+                            <circle cx="350" cy="50" r="25" fill="#fff9c4" />
+                            <circle cx="350" cy="50" r="20" fill="#fdd835" />
+                            
+                            <!-- Mountains & Land -->
+                            <polygon points="0,200 80,100 180,200" fill="#90a4ae" />
+                            <polygon points="120,200 200,120 280,200" fill="#78909c" />
+                            <rect y="200" width="400" height="100" fill="#8d6e63" />
+                            <path d="M0 200 Q200 190, 400 200 L400 220 L0 220 Z" fill="#4caf50" />
+                            
+                            <!-- Ocean / Water Basin -->
+                            <path d="M250 210 Q325 210, 400 210 L400 300 L250 300 Z" fill="#0288d1" />
+                            <path d="M250 210 Q325 205, 400 210" fill="none" stroke="#29b6f6" stroke-width="4" />
+                            
+                            <!-- River flowing into Ocean -->
+                            <path d="M120 200 Q180 210, 260 215 L260 235 Q180 220, 110 205 Z" fill="#0288d1" />
+                            
+                            <!-- Clouds -->
+                            <path d="M280 90 Q300 70, 320 90 T350 90 T320 110 H280 Z" fill="#ffffff" />
+                            <path d="M50 80 Q70 60, 90 80 T120 80 T90 100 H50 Z" fill="#cfd8dc" />
+                            
+                            <!-- Rain Lines -->
+                            <path d="M60 110 L50 130 M80 110 L70 130 M100 110 L90 130" stroke="#90a4ae" stroke-width="2" stroke-linecap="round" />
+                            
+                            <!-- Rising Evaporation Arrows -->
+                            <path d="M320 180 Q325 150, 320 130" fill="none" stroke="#ffb74d" stroke-width="3" stroke-linecap="round" />
+                            <polygon points="320,125 315,135 325,135" fill="#ffb74d" />
+                            <path d="M350 180 Q355 150, 350 130" fill="none" stroke="#ffb74d" stroke-width="3" stroke-linecap="round" />
+                            <polygon points="350,125 345,135 355,135" fill="#ffb74d" />
+
+                            <!-- Interactive Cycle Term Nodes (Invisible circles with text labels) -->
+                            <!-- Node 1: Evaporation -->
+                            <g class="cycle-node" id="node-evaporation" data-term="evaporation">
+                                <circle cx="330" cy="145" r="10" />
+                                <text x="330" y="149" text-anchor="middle">1</text>
+                                <text x="330" y="170" text-anchor="middle" font-size="10" font-weight="bold">Evaporation</text>
+                            </g>
+
+                            <!-- Node 2: Condensation -->
+                            <g class="cycle-node" id="node-condensation" data-term="condensation">
+                                <circle cx="310" cy="85" r="10" />
+                                <text x="310" y="89" text-anchor="middle">2</text>
+                                <text x="310" y="68" text-anchor="middle" font-size="10" font-weight="bold">Condensation</text>
+                            </g>
+
+                            <!-- Node 3: Precipitation -->
+                            <g class="cycle-node" id="node-precipitation" data-term="precipitation">
+                                <circle cx="85" cy="80" r="10" />
+                                <text x="85" y="84" text-anchor="middle">3</text>
+                                <text x="85" y="63" text-anchor="middle" font-size="10" font-weight="bold">Precipitation</text>
+                            </g>
+
+                            <!-- Node 4: Collection -->
+                            <g class="cycle-node" id="node-collection" data-term="collection">
+                                <circle cx="340" cy="245" r="10" />
+                                <text x="340" y="249" text-anchor="middle">4</text>
+                                <text x="340" y="270" text-anchor="middle" font-size="10" font-weight="bold">Collection</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Information bubble for active cycle step -->
+                    <div class="cycle-info-panel" id="cycle-details">
+                        <h4 id="cycle-title">Tap a number!</h4>
+                        <p id="cycle-text">Click on any numbered circle above to understand how the water cycle works!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ATMOSPHERE SECTION -->
+    <section id="atmosphere">
+        <div class="atmo-scenery">
+            <div class="cloud-float c1"></div>
+            <div class="cloud-float c2"></div>
+            <div class="cloud-float c3"></div>
+            <div class="balloon-float">
+                <!-- SVG Hot air balloon -->
+                <svg width="70" height="100" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 C20 10, 10 40, 10 70 C10 100, 30 115, 40 125 L60 125 C70 115, 90 100, 90 70 C90 40, 80 10, 50 10 Z" fill="#ff7675" stroke="#d63031" stroke-width="3" />
+                    <!-- Stripes -->
+                    <path d="M30 14 C45 30, 45 105, 40 125" fill="none" stroke="#fdcb6e" stroke-width="4" />
+                    <path d="M70 14 C55 30, 55 105, 60 125" fill="none" stroke="#fdcb6e" stroke-width="4" />
+                    <!-- Ropes & Basket -->
+                    <line x1="42" y1="125" x2="45" y2="140" stroke="#2d3436" stroke-width="2" />
+                    <line x1="58" y1="125" x2="55" y2="140" stroke="#2d3436" stroke-width="2" />
+                    <rect x="43" y="140" width="14" height="10" fill="#d35400" rx="2" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-header">
+                <h2>The Atmosphere (Air)</h2>
+                <p>The atmosphere is a giant blanket of gases surrounding the Earth. It gives us air to breathe, protects us from space radiation, and controls the weather!</p>
+            </div>
+
+            <div class="atmo-grid">
+                <!-- Heights representation -->
+                <div class="atmo-layers-column">
+                    <!-- Layer 5 -->
+                    <div class="atmo-layer-bar layer-exosphere" data-layer="exosphere" id="layer-exos">
+                        <span>🚀 Exosphere</span>
+                        <span class="layer-alt">Above 500 km</span>
+                    </div>
+                    <!-- Layer 4 -->
+                    <div class="atmo-layer-bar layer-thermosphere" data-layer="thermosphere" id="layer-thermos">
+                        <span>🛰️ Thermosphere</span>
+                        <span class="layer-alt">85 - 500 km</span>
+                    </div>
+                    <!-- Layer 3 -->
+                    <div class="atmo-layer-bar layer-mesosphere" data-layer="mesosphere" id="layer-mesos">
+                        <span>☄️ Mesosphere</span>
+                        <span class="layer-alt">50 - 85 km</span>
+                    </div>
+                    <!-- Layer 2 -->
+                    <div class="atmo-layer-bar layer-stratosphere" data-layer="stratosphere" id="layer-stratos">
+                        <span>✈️ Stratosphere</span>
+                        <span class="layer-alt">12 - 50 km</span>
+                    </div>
+                    <!-- Layer 1 -->
+                    <div class="atmo-layer-bar layer-troposphere active" data-layer="troposphere" id="layer-tropos">
+                        <span>🦅 Troposphere</span>
+                        <span class="layer-alt">0 - 12 km</span>
+                    </div>
+                </div>
+
+                <!-- Info description side -->
+                <div class="detail-board" style="border-color: rgba(0, 206, 201, 0.25);" id="atmo-board">
+                    <div class="detail-content active" id="atmo-desc-troposphere">
+                        <h3 class="detail-title" style="color:var(--color-atmo);">Troposphere 🦅</h3>
+                        <p class="detail-text">This is the layer closest to the ground. It is where we live, where birds fly, where clouds form, and where all our weather (rain, wind, snow) happens!</p>
+                        <div class="detail-funfact" style="color:var(--color-atmo); background-color:rgba(0,206,201,0.08); border-color:var(--color-atmo);">Troposphere contains 75% of all the air in the atmosphere!</div>
+                    </div>
+                    <div class="detail-content" id="atmo-desc-stratosphere">
+                        <h3 class="detail-title" style="color:var(--color-atmo);">Stratosphere ✈️</h3>
+                        <p class="detail-text">This layer lies above the troposphere. Weather airplanes fly here because it is very stable. It also contains the crucial <strong>Ozone Layer</strong>, which acts like sunscreen blocking dangerous rays from the sun!</p>
+                        <div class="detail-funfact" style="color:var(--color-atmo); background-color:rgba(0,206,201,0.08); border-color:var(--color-atmo);">The ozone layer blocks 98% of harmful UV sunlight!</div>
+                    </div>
+                    <div class="detail-content" id="atmo-desc-mesosphere">
+                        <h3 class="detail-title" style="color:var(--color-atmo);">Mesosphere ☄️</h3>
+                        <p class="detail-text">The middle layer. It is the coldest layer in the atmosphere (dropping down to -90°C!). When meteors enter Earth's atmosphere, they burn up in this layer, creating "shooting stars".</p>
+                        <div class="detail-funfact" style="color:var(--color-atmo); background-color:rgba(0,206,201,0.08); border-color:var(--color-atmo);">Most meteors burn up here because of friction with air particles!</div>
+                    </div>
+                    <div class="detail-content" id="atmo-desc-thermosphere">
+                        <h3 class="detail-title" style="color:var(--color-atmo);">Thermosphere 🛰️</h3>
+                        <p class="detail-text">A very hot, thin layer of air. The International Space Station (ISS) orbits Earth here! It is also where the spectacular <strong>Aurora Lights</strong> (Northern Lights) happen.</p>
+                        <div class="detail-funfact" style="color:var(--color-atmo); background-color:rgba(0,206,201,0.08); border-color:var(--color-atmo);">Temperatures can rise to 2,000°C here, but it doesn't feel hot because the air is so thin!</div>
+                    </div>
+                    <div class="detail-content" id="atmo-desc-exosphere">
+                        <h3 class="detail-title" style="color:var(--color-atmo);">Exosphere 🚀</h3>
+                        <p class="detail-text">The very outer edge of our atmosphere. It slowly fades out into the vacuum of space. Most weather and communication satellites orbit in this high-altitude region.</p>
+                        <div class="detail-funfact" style="color:var(--color-atmo); background-color:rgba(0,206,201,0.08); border-color:var(--color-atmo);">Gas molecules in the exosphere can escape directly into outer space!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BIOSPHERE SECTION -->
+    <section id="biosphere">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>The Biosphere (Life)</h2>
+                <p>The biosphere is the global ecosystem containing all living things! Plants, animals, humans, insects, and tiny bacteria make up this lively sphere.</p>
+            </div>
+
+            <div class="bio-intro-box">
+                <p><strong>"Bio"</strong> means life in Greek. The biosphere exists because it interacts with all other spheres: plants grow in the <strong>lithosphere</strong>, drink from the <strong>hydrosphere</strong>, and breathe gases from the <strong>atmosphere</strong>!</p>
+            </div>
+
+            <!-- Tabs Nav -->
+            <div class="bio-tabs-nav">
+                <button class="bio-tab-btn active" data-bio-tab="plants" id="tab-plants">🌱 Plants</button>
+                <button class="bio-tab-btn" data-bio-tab="animals" id="tab-animals">🦁 Land Animals</button>
+                <button class="bio-tab-btn" data-bio-tab="marine" id="tab-marine">🐠 Marine Life</button>
+                <button class="bio-tab-btn" data-bio-tab="humans" id="tab-humans">🧒 Humans</button>
+            </div>
+
+            <!-- Tab Showcases -->
+            <div class="bio-showcase-container">
+                <!-- Panel 1: Plants -->
+                <div class="bio-tab-panel active" id="panel-plants">
+                    <div class="bio-panel-graphic">
+                        <svg viewBox="0 0 200 150">
+                            <!-- Sun -->
+                            <circle cx="170" cy="30" r="15" fill="#fdd835" />
+                            <!-- Ground -->
+                            <rect y="120" width="200" height="30" fill="#8d6e63" />
+                            <rect y="115" width="200" height="5" fill="#4caf50" />
+                            <!-- Tree -->
+                            <rect x="50" y="70" width="15" height="50" fill="#5d4037" />
+                            <circle cx="57" cy="55" r="25" fill="#2e7d32" />
+                            <circle cx="45" cy="45" r="20" fill="#388e3c" />
+                            <circle cx="70" cy="50" r="20" fill="#4caf50" />
+                            <!-- Flower -->
+                            <rect x="130" y="95" width="4" height="20" fill="#81c784" />
+                            <circle cx="132" cy="90" r="6" fill="#f44336" />
+                            <circle cx="132" cy="90" r="3" fill="#ffeb3b" />
+                        </svg>
+                    </div>
+                    <div class="bio-panel-text">
+                        <h3>Forests & Flora 🌱</h3>
+                        <p>Plants are the food factories of our planet! Using sunlight, soil water, and carbon dioxide from the air, they perform <strong>photosynthesis</strong> to create energy and release oxygen for us to breathe.</p>
+                        <span class="dependency-tag">Helped by: Soil (Litho), Rain (Hydro), Air (Atmo)</span>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Animals -->
+                <div class="bio-tab-panel" id="panel-animals">
+                    <div class="bio-panel-graphic">
+                        <svg viewBox="0 0 200 150">
+                            <!-- Ground -->
+                            <rect y="120" width="200" height="30" fill="#8d6e63" />
+                            <rect y="115" width="200" height="5" fill="#2ecc71" />
+                            <!-- Simple Lion/Mascot SVG -->
+                            <circle cx="100" cy="80" r="25" fill="#f39c12" /> <!-- Mane -->
+                            <circle cx="100" cy="80" r="18" fill="#f1c40f" /> <!-- Face -->
+                            <circle cx="93" cy="75" r="2.5" fill="#000" />
+                            <circle cx="107" cy="75" r="2.5" fill="#000" />
+                            <polygon points="100,82 96,78 104,78" fill="#e74c3c" />
+                            <path d="M96 88 Q100 92, 104 88" fill="none" stroke="#000" stroke-width="2" />
+                            <!-- Body -->
+                            <rect x="118" y="85" width="30" height="30" rx="8" fill="#f1c40f" />
+                            <!-- Tail -->
+                            <path d="M148 90 Q158 85, 155 70" fill="none" stroke="#f1c40f" stroke-width="3" />
+                            <circle cx="155" cy="70" r="3" fill="#f39c12" />
+                        </svg>
+                    </div>
+                    <div class="bio-panel-text">
+                        <h3>Land Creatures 🦁</h3>
+                        <p>From the tiniest ants to the largest elephants, land animals live in almost all climates. They rely on plants for food or other animals, and depend on water sources to survive.</p>
+                        <span class="dependency-tag">Helped by: Grasslands (Litho), Rivers (Hydro), Oxygen (Atmo)</span>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Marine Life -->
+                <div class="bio-tab-panel" id="panel-marine">
+                    <div class="bio-panel-graphic">
+                        <svg viewBox="0 0 200 150">
+                            <!-- Water Blue BG -->
+                            <rect width="200" height="150" fill="#e0f7fa" />
+                            <!-- Coral -->
+                            <path d="M20 150 L25 120 Q30 110, 20 100 L30 100 L35 150 Z" fill="#ff7675" />
+                            <path d="M180 150 L175 110 Q165 100, 180 90 L170 90 L165 150 Z" fill="#fdcb6e" />
+                            <!-- Fish -->
+                            <path d="M70 70 C100 50, 130 90, 150 70 L160 85 L160 55 Z" fill="#ff7675" />
+                            <circle cx="95" cy="68" r="2" fill="#fff" />
+                            <circle cx="95" cy="68" r="1" fill="#000" />
+                            <!-- Bubbles -->
+                            <circle cx="60" cy="110" r="3" fill="none" stroke="#0984e3" />
+                            <circle cx="62" cy="80" r="5" fill="none" stroke="#0984e3" />
+                            <circle cx="55" cy="50" r="2" fill="none" stroke="#0984e3" />
+                        </svg>
+                    </div>
+                    <div class="bio-panel-text">
+                        <h3>Marine Life 🐠</h3>
+                        <p>Oceans are teeming with life! Coral reefs, fish, dolphins, giant whales, and plants like seaweed live underwater. They extract dissolved oxygen from the water to survive.</p>
+                        <span class="dependency-tag">Helped by: Ocean Bed (Litho), Water (Hydro), Sunlight (Atmo)</span>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Humans -->
+                <div class="bio-tab-panel" id="panel-humans">
+                    <div class="bio-panel-graphic">
+                        <svg viewBox="0 0 200 150">
+                            <!-- Ground -->
+                            <rect y="120" width="200" height="30" fill="#8d6e63" />
+                            <rect y="115" width="200" height="5" fill="#4caf50" />
+                            <!-- Kid -->
+                            <circle cx="100" cy="60" r="15" fill="#ffe0b2" />
+                            <!-- Hair -->
+                            <path d="M85 58 Q100 40, 115 58 C115 48, 85 48, 85 58 Z" fill="#3e2723" />
+                            <circle cx="95" cy="58" r="2" fill="#000" />
+                            <circle cx="105" cy="58" r="2" fill="#000" />
+                            <path d="M96 66 Q100 70, 104 66" fill="none" stroke="#000" stroke-width="2" />
+                            <!-- Body -->
+                            <rect x="85" y="75" width="30" height="40" rx="5" fill="#0288d1" />
+                            <!-- Legs -->
+                            <rect x="88" y="115" width="8" height="10" fill="#5d4037" />
+                            <rect x="104" y="115" width="8" height="10" fill="#5d4037" />
+                        </svg>
+                    </div>
+                    <div class="bio-panel-text">
+                        <h3>Humans 🧒</h3>
+                        <p>We are a big part of the Biosphere! Humans build cities, grow crops, and travel across the globe. Since we have a massive impact, it is our job to keep all Earth systems healthy and clean!</p>
+                        <span class="dependency-tag">Helped by: Shelter (Litho), Drinking Water (Hydro), Breathable Air (Atmo)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE EARTH SIMULATION -->
+    <section id="simulation">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Interactive Earth Explorer</h2>
+                <p>Click on the different parts of the Earth below to highlight and learn about each sphere!</p>
+            </div>
+
+            <div class="sim-layout">
+                <!-- Left: Circular Spheres SVG Diagram -->
+                <div class="sim-graphic-box">
+                    <svg viewBox="0 0 200 200" class="earth-sim-svg" id="sim-svg-element">
+                        <!-- Outer Glow representing Atmosphere -->
+                        <path d="M 100 5 A 95 95 0 1 1 99.9 5 Z" fill="#b2ebf2" opacity="0.3" class="sim-layer-path" data-sphere="atmosphere" id="sim-atmo-glow" />
+                        
+                        <!-- Outer Atmosphere boundary ring -->
+                        <circle cx="100" cy="100" r="95" fill="none" stroke="#80deea" stroke-width="3" />
+                        
+                        <!-- Sphere layers (interactive segments) -->
+                        <!-- 1. Biosphere Layer (surface lands representation - green segments) -->
+                        <path d="M 100 15 A 85 85 0 0 1 185 100 L 175 100 A 75 75 0 0 0 100 25 Z" fill="#2ecc71" class="sim-layer-path" data-sphere="biosphere" id="sim-bio-arc" />
+                        
+                        <!-- 2. Hydrosphere Layer (surface water representation - blue segments) -->
+                        <path d="M 185 100 A 85 85 0 0 1 100 185 L 100 175 A 75 75 0 0 0 175 100 Z" fill="#3498db" class="sim-layer-path" data-sphere="hydrosphere" id="sim-hydro-arc" />
+                        
+                        <!-- 3. Lithosphere Layer (crust & inner mantle cross-section) -->
+                        <path d="M 100 15 A 85 85 0 0 0 15 100 L 100 100 Z" fill="#e67e22" class="sim-layer-path" data-sphere="lithosphere" id="sim-litho-pie" />
+                        <path d="M 15 100 A 85 85 0 0 0 100 185 L 100 100 Z" fill="#d35400" class="sim-layer-path" data-sphere="lithosphere" id="sim-litho-pie2" />
+                        
+                        <!-- Inner Core (earth center core) -->
+                        <circle cx="100" cy="100" r="30" fill="#f1c40f" class="sim-layer-path" data-sphere="lithosphere" id="sim-core" />
+                        
+                        <!-- Labels text overlay (Non-interactive) -->
+                        <text x="100" y="102" font-family="Fredoka" font-weight="bold" font-size="7" fill="#2c3e50" text-anchor="middle" pointer-events="none">CORE</text>
+                        <text x="50" y="70" font-family="Fredoka" font-weight="bold" font-size="8" fill="#ffffff" text-anchor="middle" pointer-events="none">CRUST</text>
+                        <text x="140" y="60" font-family="Fredoka" font-weight="bold" font-size="8" fill="#ffffff" text-anchor="middle" pointer-events="none">LAND</text>
+                        <text x="140" y="145" font-family="Fredoka" font-weight="bold" font-size="8" fill="#ffffff" text-anchor="middle" pointer-events="none">WATER</text>
+                        <text x="100" y="12" font-family="Fredoka" font-weight="bold" font-size="7" fill="#00bcd4" text-anchor="middle" pointer-events="none">AIR (ATMOSPHERE)</text>
+                    </svg>
+                </div>
+
+                <!-- Right: Detailed Sidebar Board -->
+                <div class="sim-details-panel">
+                    <!-- Default State -->
+                    <div class="sim-detail-view active" id="sim-view-default">
+                        <h3 style="color:#6c5ce7;">Ready to explore?</h3>
+                        <p>Click on any layer of the Earth illustration to start mapping the four spheres!</p>
+                    </div>
+
+                    <!-- Lithosphere State -->
+                    <div class="sim-detail-view" id="sim-view-lithosphere">
+                        <h3 style="color:var(--color-litho);">Lithosphere</h3>
+                        <span class="sim-tag litho">SOLID LAND</span>
+                        <p>This includes the dusty crust we walk on, rocky mountains, shifting tectonic plates, and the hot core at the center of the Earth!</p>
+                        <h4 style="margin-bottom:10px;">Real-life examples:</h4>
+                        <div class="example-bubbles">
+                            <span class="bubble">Clay soil</span>
+                            <span class="bubble">Granite rocks</span>
+                            <span class="bubble">Grand Canyon</span>
+                            <span class="bubble">Volcano lava</span>
+                        </div>
+                    </div>
+
+                    <!-- Hydrosphere State -->
+                    <div class="sim-detail-view" id="sim-view-hydrosphere">
+                        <h3 style="color:var(--color-hydro);">Hydrosphere</h3>
+                        <span class="sim-tag hydro">LIQUID WATER</span>
+                        <p>This includes all liquid water and ice on our planet. Oceans contain salty water, while lakes, rivers, clouds, and glaciers hold fresh water.</p>
+                        <h4 style="margin-bottom:10px;">Real-life examples:</h4>
+                        <div class="example-bubbles">
+                            <span class="bubble">Pacific Ocean</span>
+                            <span class="bubble">Mississippi River</span>
+                            <span class="bubble">Glacier ice</span>
+                            <span class="bubble">Raindrops</span>
+                        </div>
+                    </div>
+
+                    <!-- Atmosphere State -->
+                    <div class="sim-detail-view" id="sim-view-atmosphere">
+                        <h3 style="color:var(--color-atmo);">Atmosphere</h3>
+                        <span class="sim-tag atmo">GASES & AIR</span>
+                        <p>This is the protective blanket of gases (nitrogen, oxygen, carbon dioxide) surrounding Earth. It makes weather possible and blocks bad space rays.</p>
+                        <h4 style="margin-bottom:10px;">Real-life examples:</h4>
+                        <div class="example-bubbles">
+                            <span class="bubble">Breathed Oxygen</span>
+                            <span class="bubble">Wind breeze</span>
+                            <span class="bubble">Fluffy clouds</span>
+                            <span class="bubble">Ozone blanket</span>
+                        </div>
+                    </div>
+
+                    <!-- Biosphere State -->
+                    <div class="sim-detail-view" id="sim-view-biosphere">
+                        <h3 style="color:var(--color-bio);">Biosphere</h3>
+                        <span class="sim-tag bio">LIVING ORGANISMS</span>
+                        <p>This is the zone of life. It contains every plant, animal, human, fish, and bug. It cannot survive without the air, water, and soil of the other spheres!</p>
+                        <h4 style="margin-bottom:10px;">Real-life examples:</h4>
+                        <div class="example-bubbles">
+                            <span class="bubble">Oak trees</span>
+                            <span class="bubble">Howling wolves</span>
+                            <span class="bubble">Swimming sharks</span>
+                            <span class="bubble">Bacteria microbes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. QUIZ SECTION -->
+    <section id="quiz">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Fun Spheres Quiz!</h2>
+                <p>Are you an Earth champion? Test your knowledge with these 5 quick questions!</p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Progress Header -->
+                <div class="quiz-header">
+                    <div class="progress-box">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="quiz-progress"></div>
+                        </div>
+                    </div>
+                    <div class="question-counter" id="quiz-counter">Question 1 of 5</div>
+                </div>
+
+                <!-- Quiz Screen (Active Question) -->
+                <div class="quiz-screen" id="quiz-screen-question">
+                    <h3 class="question-text" id="question-text">Which sphere contains all the solid rocks, mountains, and soil on Earth?</h3>
+                    <div class="options-list" id="options-container">
+                        <button class="option-btn">Lithosphere</button>
+                        <button class="option-btn">Hydrosphere</button>
+                        <button class="option-btn">Atmosphere</button>
+                        <button class="option-btn">Biosphere</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Screen (Score Board) -->
+                <div class="score-screen" id="quiz-screen-score">
+                    <div class="score-emoji" id="score-emoji">🎉</div>
+                    <h3 id="score-headline">Awesome Job!</h3>
+                    <p class="score-message" id="score-message">You scored 5 out of 5! You are an official Earth expert!</p>
+                    
+                    <div class="score-circle-container">
+                        <div class="score-number" id="score-display">5</div>
+                        <div class="score-total">out of 5</div>
+                    </div>
+
+                    <div style="display:flex; justify-content:center; gap:15px; margin-top:20px;">
+                        <button class="btn btn-primary" id="restart-quiz-btn">Try Again 🔄</button>
+                        <a href="#summary" class="btn btn-bio" id="go-summary-btn">Claim Pledge! 📜</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SUMMARY SECTION -->
+    <section id="summary">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Comparing the Four Spheres</h2>
+                <p>Let's remember how they link together. Together they make Earth a beautiful, living spaceship!</p>
+            </div>
+
+            <!-- Colorful Comparison Cards Grid -->
+            <div class="summary-grid">
+                <div class="summary-card litho">
+                    <div class="summary-card-icon">🌋</div>
+                    <h3>Lithosphere</h3>
+                    <p><strong>Solid land</strong>. Provides nutrients for plants, anchors structures, and houses minerals.</p>
+                </div>
+                <div class="summary-card hydro">
+                    <div class="summary-card-icon">💧</div>
+                    <h3>Hydrosphere</h3>
+                    <p><strong>Liquid & ice water</strong>. Hydrates plants and animals, shapes landforms, and controls temperature.</p>
+                </div>
+                <div class="summary-card atmo">
+                    <div class="summary-card-icon">☁️</div>
+                    <h3>Atmosphere</h3>
+                    <p><strong>Gaseous blanket</strong>. Offers air to breathe, shields space rays, and drives global weather systems.</p>
+                </div>
+                <div class="summary-card bio">
+                    <div class="summary-card-icon">🦁</div>
+                    <h3>Biosphere</h3>
+                    <p><strong>Living ecosystems</strong>. Unites all life forms. Shapes and consumes resources from other spheres.</p>
+                </div>
+            </div>
+
+            <!-- Earth Protector Pledge Form -->
+            <div class="pledge-box">
+                <h3>Earth Protector Pledge 🌍</h3>
+                <p>Our spheres are connected. A clean hydrosphere keeps the biosphere healthy, and rich soil helps forests grow. Enter your name below to sign the pledge and receive your certificate!</p>
+                
+                <div class="pledge-form">
+                    <input type="text" id="pledge-name-input" class="pledge-input" placeholder="Type your name here..." maxlength="30" aria-label="Enter name for certificate">
+                    <button class="btn btn-bio" id="generate-cert-btn">Sign the Pledge! ✍️</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Modal Presentation -->
+    <div class="certificate-modal" id="certificate-modal">
+        <div class="certificate-paper">
+            <div class="cert-seal">🌟</div>
+            <h3 class="cert-title">Earth Protector Certificate</h3>
+            <div class="cert-subtitle">Official Pledge Signee</div>
+            <div class="cert-recipient" id="certificate-name-display">Alex Morgan</div>
+            <p class="cert-desc">This certifies that they have completed studying the <strong>Four Spheres of Earth</strong> (Lithosphere, Hydrosphere, Atmosphere, and Biosphere) and have pledged to protect our air, lands, water systems, and all living creatures! 🌲🐋</p>
+            <button class="btn cert-close-btn" id="close-cert-btn">Awesome! Close ❌</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <span>Earth Spheres Academy</span>
+        </div>
+        <p class="footer-text">Developed by N SRIRAM CHOWDARY</p>
+    </footer>
+
+    <!-- Script connection -->
+    <script src="script.js"></script>
+</body>
+</html>
